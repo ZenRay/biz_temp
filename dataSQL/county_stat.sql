@@ -1,4 +1,5 @@
 
+
 /*
 区县统计
 */
@@ -141,6 +142,6 @@ LEFT JOIN (
     AND t2.county_id = t1.county_id
 WHERE t1.dt BETWEEN DATEADD(TO_DATE("${dt}"), BIGINT("${offset}") - 6, "dd")
             AND DATEADD(TO_DATE("${dt}"), BIGINT("${offset}"), "dd")
+    AND ISNOTNULL(t1.county_id)
 
 ;
-
